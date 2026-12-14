@@ -83,6 +83,17 @@ The public library editor picks tags (as today) **and a context**. Tapping a son
 - Delta shown = context key − reference context key.
 - Section BPM = context base BPM × section multiplier.
 
+## Rejected alternatives
+- **Chords as degrees in SongCode** (Nashville numbers, or 12 semitone levels). Harder for people to read; real chords
+  plus `@capo` already give everything needed to compute the key and transpose.
+- **Marking the key chord with a star** (`[*Bm]4`) instead of `@key`. Needs rules for no star, several stars, and
+  stars in patterns that are never played. A stated `@key` is simpler.
+- **Storing a context's key as a delta** from the reference. Musicians can read and check "in the key of F"; deltas
+  are computed, so fixing the reference never changes another context's key.
+- **Linking imported contexts** to the library instead of copying them. Imports are always copies.
+- **Guessing the key** from the chords or from `@original`. `@original` is unrelated to the written key; the user
+  states `@key` (suggestions may come later).
+
 ## What exists today
 - `library_songs (project_id, song_id)` is the "song in a project" row. Notes hang off it; contexts and SongCodes will too.
 - Notes (`notes`, migration 013) are typed: `songcode`, `lyrics`, `looper`, `youtube`, `image`, `video`, `audio`,
