@@ -1,6 +1,6 @@
 # Contexts: versions of a song
 
-**Status:** Design, validated in the brainstorm (2026-12-06 to 2026-12-13). Not built yet.
+**Status:** Design, validated in the brainstorm (2026-12-06 to 2026-12-13), refined by the prototypes (from 2026-12-20). Not built yet.
 **Plan:** GitHub epic [livenotes-app#50](https://github.com/PhilipGazagnes/livenotes-app/issues/50), stories #51–#62.
 **Prototypes:** [`prototypes/context-ux/`](prototypes/context-ux/index.html). No development starts until they are validated (#51).
 **Decision record:** ADR-023 (to write, #52).
@@ -40,8 +40,15 @@ Notes go away: contexts and SongCodes cover what notes did, in a cleaner way.
 - **Order is per song**, set by the user (drag and drop, to be confirmed by the prototype). The first context is the
   active one when the song opens. Switching is one tap.
 - **The key is shown three ways:** *in the key of X* · *first note = X* · *±N semitones from the reference*.
-- **Chord display is a user preference:** relative (capo shapes, for guitarists) or absolute (sounding, for bass/keys).
+- **Chord display: "Show chords as: Capo shapes | Real chords"** (relative for guitarists, absolute for bass/keys).
+  The user's preferred one is in User settings and applies each time a song opens. The same choice in the song menu is
+  temporary; the app then offers to make it the preference, with "Don't ask me again".
   When a context's key moves, the app can suggest moving its capo by the same amount.
+- **The capo can be moved temporarily** in the song menu (frets 0 to 8), by anyone, without the editing flag. It changes
+  the shapes, never the sounding key. It is off when showing real chords. This capo and the chord display go back to
+  the context's capo and the user's preference when the song is reopened or the context changes.
+- **Custom fields and the name belong to the project context:** renaming the context, or adding, renaming or removing a
+  field, changes it in all songs that have that context. Removing a field warns first.
 
 ### Reference
 One reference context per song, flagged, whatever its name. Deltas are measured from it. The reference that applies is,
@@ -57,7 +64,18 @@ Whoever can edit the community library can edit its contexts.
 ### Editing a SongCode from a context
 - Saving asks **"apply to all contexts, or just this one?"**. *All* updates that SongCode for every context using it.
   *Just this one* saves a new copy of the SongCode, used only by this context.
-- Editing while on the read-only library reference creates a **local copy of the SongCode and a local context**.
+- The library reference is read-only. Its 3 dots open a **"Copy to edit"** dialog, which creates a **local context and a
+  local copy of the SongCode**. "All contexts" never changes the community library's SongCode.
+
+### Screens (decided for prototype 01, 2026-12-20)
+- The song opens in a full-screen drawer from the left, without header or close button. A 3-dot button (bottom right on
+  mobile, top right on desktop) opens the **song menu**: contexts, then capo.
+- Drawers have no close button: browser Back or Esc closes the top one.
+- Tapping a context shows it, closes the menu and confirms with a toast. If it has a capo, "Capo N" pops in the center,
+  then moves beside the 3 dots.
+- A context's 3 dots open its form on top. Adding, editing, copying and reordering contexts need the **editing flag**:
+  without it, the app asks "Start editing this project?" first.
+- The project's contexts list is in the menu, under Tags.
 
 ### Import and push
 - **Import from the community library:** pick which contexts to bring. They are **always copied, never linked**.
